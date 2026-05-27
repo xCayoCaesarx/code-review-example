@@ -13,21 +13,21 @@ import { test, expect } from '@playwright/test';
 //   - Environment variables for URLs and credentials
 //   - Proper test data management
 // ============================================================
-  const EMAIL =  'admin@test.com';
-const PASSWORD =   'Password123!';
-const BASE_URL =  'https://staging.miapp.com';
+const EMAIL = process.env.TEST_EMAIL ?? 'admin@test.com';
+const PASSWORD = process.env.TEST_PASSWORD ?? 'Password123!';
+const BASE_URL = process.env.BASE_URL ?? 'https://staging.miapp.com';
 // TODO: Refactor the login test here
 test.describe('Authentication', () => {
 
 
   test('user can log in with valid credentials', async ({ page }) => {
-await page.goto('https://staging.miapp.com/login');
+await page.goto(`${BASE_URL}/login`);
   waitUntil: 'domcontentloaded'  // más rápido
   // waUntil: 'load'           // espera recursos también
 
 await page.locator('#email').fill(EMAIL);
 await page.locator('#password').fill(PASSWORD);
-  await page.locator('button').click();
+await page.locator('button[type="submit"]').click();
 
 await page.waitForURL('**/dashboard**', { timeout: 10000 });
 
